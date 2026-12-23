@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jerry-agent"
+version = "0.1.0"
+description = "Jerry — A Jarvis-style Python voice and computer-use automation agent powered by Gemini."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=2.25.0",
+    "python-dotenv>=1.0.1",
+    "pyautogui>=0.9.54",
+    "mss>=9.0.1",
+    "Pillow>=10.3.0",
+    "pyperclip>=1.9.0",
+    "psutil>=6.0.0",
+    "pygetwindow>=0.0.9",
+    "SpeechRecognition>=3.10.4",
+    "sounddevice>=0.4.7",
+    "numpy>=1.26.4",
+    "pyttsx3>=2.91",
+    "rich>=13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[project.scripts]
+jerry = "jerry.main:main"
+
+[tool.setuptools.packages.find]
+include = ["jerry*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
